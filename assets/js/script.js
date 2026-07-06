@@ -313,6 +313,22 @@ document.addEventListener('DOMContentLoaded', () => {
      SSD DASHBOARD CAPAIAN SCRIPT
      ============================================================ */
 
+  function initDashboardReveal() {
+    const revealEls = qsa('.ssd-dashboard-reveal');
+    if (!revealEls.length) return;
+
+    const observer = createObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+
+    revealEls.forEach((el) => observer.observe(el));
+  }
+
   function initDashboardLineChart() {
     const svg = qs('#ssdDashboardLineChart');
     const labelsWrap = qs('#ssdDashboardLineLabels');
@@ -500,6 +516,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  initDashboardReveal();
   initDashboardLineChart();
   initDashboardDonutChart();
 
